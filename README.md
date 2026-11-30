@@ -22,6 +22,7 @@ Loaded automatically when relevant to the conversation.
 - **`content-library`** — update shared/global site content (business info, hours, contact details) from client notes.
 - **`blog-workflow`** — draft, edit, publish, unpublish, and delete blog posts; enable a blog on a new site.
 - **`client-accounts`** — agency operations: create client accounts, grant/revoke site access, manage permissions, generate SSO/reset links.
+- **`qa-editor-site`** — preview, editor and live links for an Editor site, and a QA pass: widths, content, links, forms, accessibility, and search and sharing basics.
 - **`migrate-to-vibe`** — move an existing website to a Vibe project: map the pages, rebuild them one at a time, check them against the original, and keep search ranking with a redirect list.
 - **`qa-vibe-project`** — preview and editor links and a QA pass for a Vibe project: pages found from the project's route files, checks including speed, and fixes sent to the project's agent in one message.
 - **`vibe-projects`** — build and change Vibe projects (websites and apps) with Duda's AI agent: start a new conversation or continue an existing one, answer the agent's questions, read the project's code, read and edit its data tables, view form submissions, and publish.
@@ -38,7 +39,11 @@ Explicit, user-invoked shortcuts.
 ### MCP server
 Configured in `.mcp.json`:
 
-- **`duda`** — `https://mcp.duda.co/mcp` (Streamable HTTP, OAuth 2.0).
+- **`duda`** — Streamable HTTP, OAuth 2.0. The URL comes from the plugin's **Duda region** option:
+  - `https://mcp.duda.co/mcp` — US (default)
+  - `https://mcp.eu.duda.co/mcp` — EU
+
+Pick the region of your Duda account when you install the plugin. Change it later with `/plugin configure duda@duda` (`duda@claude-plugins-community` if you installed from the community directory) or in `/config`, then restart Claude Code and sign in again with `/mcp`. Needs Claude Code v2.1.271 or later.
 
 To use another Duda environment (staging, test), add that environment's MCP server URL as an extra connector, or replace the URL in your project's `.mcp.json`. Site names and IDs are specific to each environment.
 
@@ -46,7 +51,7 @@ To use another Duda environment (staging, test), add that environment's MCP serv
 
 - **Credits** — each message sent to a Vibe project's agent (`conversation_send_message`, used by `/duda:vibe-build` and `/duda:vibe-iterate`) spends AI credits from your Duda account.
 - **Publishing** — `publish_site` makes the latest changes live to visitors.
-- **Plan** — creating, publishing, and unpublishing projects need the Custom plan.
+- **Plan** — publishing and unpublishing projects through the connector need the Custom plan. On other plans, publish from the Duda platform.
 
 ## Fast-follow skills
 
