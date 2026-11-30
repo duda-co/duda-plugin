@@ -17,6 +17,7 @@ First read the old site's `/sitemap.xml` (read only), so your questions can name
 
    A contact form is separate and cheap: it can be rebuilt as part of its page. Ask where submissions should go.
 4. **Look.** Same as the old site, or a fresh design with the same content?
+5. **Test publish.** Do they want a test publish on the free Duda domain, to check the real site and its speed? If yes, ask them to turn on noindex for the whole site (SEO configurations) before the first publish, so search engines don't index the new site alongside the old one, and to turn it off at go-live.
 
 Tell the user that publishing a Vibe project through this connector needs the Custom plan (on other plans they publish from the Duda platform), and that every message to the agent spends AI credits, so you'll build one page at a time and batch fixes.
 
@@ -58,7 +59,7 @@ The project is created empty at the start, and the agent writes pages into it on
 
 - Missing, reworded or misspelled text
 - Missing images or sections, wrong order
-- Images still pointing at the old site. Read the page files with `vibe_read_files`: every image `src` should be on Duda's CDN (`irp.cdn-website.com`), not the old domain. Ask the agent to fix any that aren't.
+- Images still pointing at the old site. Read the page files with `vibe_read_files`: no image `src` should point at the old domain. Ask the agent to save any that do in the project.
 - Wrong colors or fonts
 - Broken links or buttons
 - A layout that breaks on phone
@@ -68,8 +69,8 @@ Send all fixes for a page in one message, with exact values (hex colors, font na
 ### 6. Protect search ranking
 
 1. Every page keeps its old title and description. Check them in the files.
-2. Old paths that changed need a 301 redirect to the new path. Redirect each one to its closest equivalent page, never everything to the home page, and point straight at the final address so there are no chains. Pages you left out should not redirect at all; let them show a 404. This connector can't create redirects for a Vibe project (the URL rule tools are for Editor sites), and the Vibe agent doesn't set them up on its own. Write the full list as a table of old path and new path, give it to the user, and tell them:
-   - The redirects must be added before the domain moves. Until then, every old address that changed shows a 404 and loses its search ranking.
+2. Old paths that changed need a 301 redirect to the new path. Redirect each one to its closest equivalent page, never everything to the home page, and point straight at the final address so there are no chains. Pages you left out should not redirect at all; let them show a 404. Ask the Vibe agent to create them: send the full list of old paths and new paths, and ask for a permanent (301) server redirect for each one, with a `Location` header, and nothing else changed. Read what it wrote with `vibe_read_files`. Redirects only reach visitors once the site is published, so after a publish, request each old path and check it returns a 301 to the right page. Tell the user:
+   - The redirects must be live before the domain moves. Until then, every old address that changed shows a 404 and loses its search ranking.
    - They should stay in place for at least a year.
    - They should check each old URL after go-live.
 3. Business name, contact details and opening hours match the old site exactly.
@@ -94,16 +95,16 @@ Use the `qa-vibe-project` skill for the preview and editor links and the first c
 - What wasn't moved: features left out or linked out, pages left out (they will 404 after the switch), and look details that don't match, such as a font or an animation
 - Any image that couldn't be copied (not a public URL, or the agent couldn't fetch it). Ask the user for the file.
 - Page count and PageSpeed scores against the baseline (scores only if the user published a test)
-- The redirect table, which still needs to be set up, and the steps to switch over (below).
+- The redirect list, with the result of each test if the user published a test, and the steps to switch over (below).
 
 **Optional improvements.** Once the pages match, ask: "Want me to audit speed, SEO and AI-search (AEO) readiness and apply small improvements, such as titles, descriptions, headings, alt text and image sizes?" If yes, use `qa-vibe-project` for the audit and send the fixes to the agent in one batched message. Don't apply anything that changes the look; list it for the user instead.
 
-**Publishing.** Ask the user first. Never publish on your own. If `publish_site` isn't available, the user publishes from the Duda platform, and you carry on once they say it's live. A test publish on the free Duda domain lets them check the real site and its speed. Before you publish it, set every page to noindex so search engines don't index the new site alongside the old one. Ask the agent to add a noindex robots tag to every page, and check the page source afterwards. Remove noindex at go-live.
+**Publishing.** Ask the user first. Never publish on your own. If `publish_site` isn't available, the user publishes from the Duda platform, and you carry on once they say it's live. A test publish on the free Duda domain lets them check the real site and its speed. Before you publish it, check that the user turned on noindex for the whole site (SEO configurations), and check the page source afterwards.
 
 **Switching over.** Once the user is happy:
 
-1. Remove noindex from every page.
-2. Make sure the redirects are in place, publish, then point the domain at Duda (keep the existing email DNS records).
+1. Ask the user to turn off noindex (SEO configurations).
+2. Make sure the redirects are in place, publish, then the user connects the domain from the project's Domain page (keep the existing email DNS records).
 3. Check that old URLs redirect and the forms work.
 
 Switching the domain is the user's decision. Don't suggest taking the old site down until the new one has been live and checked.
