@@ -72,10 +72,10 @@ JSON.stringify({checked,failureCount:failures.length,failures})
 
 ## Speed (check 8)
 
-1. If the project isn't published, ask whether to publish it temporarily for the test. If they already have a live site elsewhere with the same content, warn that the free-domain copy could be indexed next to it, and offer to skip or to publish with noindex (the project's agent adds it, which spends AI credits, so ask first). If `publish_site` isn't available (publishing through the connector needs the Custom plan), ask them to publish it themselves and tell you when it's done. If they say no, mark check 8 "couldn't check".
+1. If the project isn't published, ask whether to publish it temporarily for the test. If they already have a live site elsewhere with the same content, warn that the free-domain copy could be indexed next to it, and offer to skip, or ask them to turn on noindex for the whole site first (SEO configurations) and to turn it off at go-live. If `publish_site` isn't available (publishing through the connector needs the Custom plan), ask them to publish it themselves and tell you when it's done. If they say no, mark check 8 "couldn't check".
 2. Open pagespeed.web.dev, enter the live domain, and read the mobile scores. Run it twice, since scores shift between runs, and keep the lower one. If you can't open the page, ask the user to run it and tell you the scores.
 3. Report all four scores, and list what Lighthouse flags for any score under 90. If noindex is on, the SEO score drops for that reason alone; say so and don't count it as a failure.
-4. If you published the project for this test, ask whether to unpublish it now (`unpublish_site`). If you added noindex and they unpublish, offer to remove it through the project's agent (AI credits, so ask first). If the project stays published with noindex, remind them again to remove it at go-live.
+4. If you published the project for this test, ask whether to unpublish it now (`unpublish_site`). If the project stays published with noindex, or noindex is still on after they unpublish, remind them to turn it off (SEO configurations) at go-live.
 
 ## Report
 
