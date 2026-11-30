@@ -45,7 +45,7 @@ Make a table of old path → new path for every page in scope. Keep the same pat
 
 ### 4. Build
 
-Follow `vibe-projects` to create the project (or use an existing Vibe project if you can't create one) and talk to its agent. In addition:
+Follow `vibe-projects` to create the project and talk to its agent. In addition:
 
 - **First message:** the design (colors as hex values, fonts, logo, header, footer, spacing) plus the home page. **Later messages:** one page each, in the same conversation.
 - Every message must stand on its own. Don't write "as in my last message". Include the full text, link targets, and the page's path, title and description. Pass the old site's image URLs in `file_urls` (public URLs only) and tell the agent which image goes where and to save each one in the project instead of linking to the old site.
@@ -83,7 +83,7 @@ Once every page is built, check the site as a whole, using the URL table from st
 - Every page in the table exists in the project (`vibe_list_files`) and opens at its new path on the preview.
 - Every page is reachable from the navigation or a link, and nothing links to a page that doesn't exist.
 - Internal links point at the new paths, not the old site.
-- The contact form sends, and the submission shows up in `list_form_submissions`. `qa-vibe-project` covers the form test.
+- The contact form works. `qa-vibe-project` covers the form test.
 
 Send anything missing back to the agent in one message, then check again. List whatever you can't fix for the user.
 
