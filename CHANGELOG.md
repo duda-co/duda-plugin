@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0](https://github.com/duda-co/duda-plugin/compare/duda-v0.4.0...duda-v0.5.0) (2026-12-01)
+
+
+### Features
+
+* add migrate-to-vibe skill ([#25](https://github.com/duda-co/duda-plugin/issues/25)) ([9139a7f](https://github.com/duda-co/duda-plugin/commit/9139a7f41a2c3ec46eccef6724e508c195e2a9af))
+* add qa-editor-site skill ([#24](https://github.com/duda-co/duda-plugin/issues/24)) ([cd8cd3e](https://github.com/duda-co/duda-plugin/commit/cd8cd3e198689aad3785bac25c6800b7e744a1ec))
+
+
+### Bug fixes
+
+* have the user turn on noindex in SEO configurations in qa-vibe-project ([#30](https://github.com/duda-co/duda-plugin/issues/30)) ([2e7d362](https://github.com/duda-co/duda-plugin/commit/2e7d362d12a4645faf4096848b0038a0c6d60ff7))
+
 ## [0.4.0](https://github.com/duda-co/duda-plugin/compare/duda-v0.3.0...duda-v0.4.0) (2026-11-26)
 
 
