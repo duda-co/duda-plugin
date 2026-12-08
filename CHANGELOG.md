@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1](https://github.com/duda-co/duda-plugin/compare/duda-v0.5.0...duda-v0.5.1) (2026-12-08)
+
+
+### Bug fixes
+
+* revert Duda region option so the plugin directory accepts it ([3205d6c](https://github.com/duda-co/duda-plugin/commit/3205d6cfd3cff97cc2bf2c357467c0f1877223f5))
+* revert Duda region option so the plugin directory accepts it ([44d368e](https://github.com/duda-co/duda-plugin/commit/44d368e6cbbb87a071a27581ae8b6103d876c997))
+
 ## [0.5.0](https://github.com/duda-co/duda-plugin/compare/duda-v0.4.0...duda-v0.5.0) (2026-12-01)
 
 
