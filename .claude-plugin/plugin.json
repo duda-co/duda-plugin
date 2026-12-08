@@ -18,5 +18,8 @@
     "vibe",
     "ecommerce"
   ],
-  "privacyPolicyUrl": "https://www.duda.co/legal/privacy"
+  "privacyPolicyUrl": "https://www.duda.co/legal/privacy",
+  "documentationUrl": "https://developer.duda.co/docs/dudas-mcp",
+  "supportUrl": "https://support.duda.co/hc/en-us",
+  "termsOfServiceUrl": "https://www.duda.co/legal/terms"
 }
