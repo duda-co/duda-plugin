@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.2](https://github.com/duda-co/duda-plugin/compare/duda-v0.5.1...duda-v0.5.2) (2026-12-08)
+
+
+### Bug fixes
+
+* drop plugin.json fields the directory does not read ([ffd2362](https://github.com/duda-co/duda-plugin/commit/ffd23627c53e1e2cc3d4a3c440691197849310b9))
+* drop plugin.json fields the directory does not read ([b776d89](https://github.com/duda-co/duda-plugin/commit/b776d8916c7e5cbd6538ea0f1409657e2f475ab2))
+
 ## [0.5.1](https://github.com/duda-co/duda-plugin/compare/duda-v0.5.0...duda-v0.5.1) (2026-12-08)
 
 
