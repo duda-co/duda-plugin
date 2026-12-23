@@ -16,7 +16,7 @@ Or, once listed in the community directory:
 ### Skills
 Loaded automatically when relevant to the conversation.
 
-- **`setup`** — connects the Duda connector if it isn't already authorized, and helps locate account/site identifiers.
+- **`start`** — a guided start: connect Duda, pick what you want to do, choose between the Duda Editor and Duda Vibe, do a first task, and get a suggested next step after it. Say "get started with Duda" in any AI app, or run `/duda:start` in Claude Code.
 - **`manage-collections`** — view, create, and update dynamic content collections (Team Members, Menu Items, Service Listings, etc.).
 - **`bulk-collections-import`** — load a spreadsheet, CSV, or list of repeated entries into a collection without duplicating rows on a re-run.
 - **`content-library`** — update shared/global site content (business info, hours, contact details) from client notes.
