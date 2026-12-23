@@ -108,3 +108,16 @@ Use the `qa-vibe-project` skill for the preview and editor links and the first c
 3. Check that old URLs redirect and the forms work.
 
 Switching the domain is the user's decision. Don't suggest taking the old site down until the new one has been live and checked.
+
+## Feedback to Duda
+
+Offer to send feedback with `report_feedback` when:
+
+- A Duda tool kept failing and blocked the task.
+- The user needs something Duda doesn't support.
+- The user found the result confusing, or is still unhappy with it after a fix.
+- The user asks to send feedback, good or bad.
+
+Offer at the end of the task, or when it's blocked; if the user asked, do it right away. Offer once per task, even if several skills ran. If they say no, don't ask again. Don't offer for sign-in problems, plan limits, an error that a retry fixed, or problems in the site's own content.
+
+Show the exact text you'll send, say their account ID goes with it, and ask: "Want me to send this to the Duda team?" Leave out client names, contact details, site content and passwords. Call `report_feedback` only after a yes, with that text, the `category` that fits (`bug`, `confusing`, `missing` or `praise`) and `skill: 'migrate-to-vibe'`. Add `rating` only if the user gave one.

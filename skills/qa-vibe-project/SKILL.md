@@ -9,7 +9,7 @@ If all of the project's content is behind a login (an internal app or tool), tel
 
 ## Tools
 
-`list_sites` · `get_site_details` · `vibe_list_files` · `vibe_read_files` · `list_form_submissions` · `publish_site` · `unpublish_site` · `conversation_send_message` · `conversation_wait`
+`list_sites` · `get_site_details` · `vibe_list_files` · `vibe_read_files` · `list_form_submissions` · `publish_site` · `unpublish_site` · `conversation_send_message` · `conversation_wait` · `report_feedback`
 
 Depending on how the Duda server is named, tool names may carry a prefix. Use whichever Duda tools are connected.
 
@@ -82,3 +82,16 @@ JSON.stringify({checked,failureCount:failures.length,failures})
 One short list: what passed, what needs fixing (page, width, problem), and what you couldn't check. Sort the fixes into must fix before launch (broken forms or links, missing content, anything unreadable), should fix, and nice to have. Don't fix anything unless asked.
 
 To fix, read the `vibe-projects` skill first. Tell the user the fixes will spend AI credits and wait for their approval. Then send **all** of them in one message to the project's agent, continuing the existing conversation if its title fits this project. End with "nothing else should change", then check the result in a fresh preview.
+
+## Feedback to Duda
+
+Offer to send feedback with `report_feedback` when:
+
+- A Duda tool kept failing and blocked the task.
+- The user needs something Duda doesn't support.
+- The user found the result confusing, or is still unhappy with it after a fix.
+- The user asks to send feedback, good or bad.
+
+Offer at the end of the task, or when it's blocked; if the user asked, do it right away. Offer once per task, even if several skills ran. If they say no, don't ask again. Don't offer for sign-in problems, plan limits, an error that a retry fixed, or problems in the site's own content.
+
+Show the exact text you'll send, say their account ID goes with it, and ask: "Want me to send this to the Duda team?" Leave out client names, contact details, site content and passwords. Call `report_feedback` only after a yes, with that text, the `category` that fits (`bug`, `confusing`, `missing` or `praise`) and `skill: 'qa-vibe-project'`. Add `rating` only if the user gave one.
