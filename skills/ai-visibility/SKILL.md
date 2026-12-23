@@ -65,7 +65,7 @@ AI Visibility (also called AEO, answer engine optimization) measures how often A
 
 The result carries a `status` and a `next` hint. Follow the hint:
 
-- `duda_site: false`: the domain isn't a Duda site of this account. Offer a one-time report.
+- `site_in_account: false` (or `duda_site: false`, its old name): the domain isn't a site of this account. Offer a one-time report.
 - `NOT_STARTED`: the site has no AI Visibility yet. Ask the user to choose ongoing tracking (1 site slot) or a one-time report (1 report).
 - `ACTIVATION_STARTED`: setup takes about 3 to 4 minutes. Tell the user and check again in a later turn with `sections: ['status']`, not in a loop.
 - `ACTIVATION_COMPLETED` with no data: the first data run hasn't finished, the dates are before tracking started, or the filters match nothing.
