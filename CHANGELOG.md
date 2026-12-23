@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.2](https://github.com/duda-co/duda-plugin/compare/duda-v0.5.1...duda-v0.5.2) (2026-12-23)
+
+
+### Bug fixes
+
+* drop plugin.json fields the directory does not read ([ffd2362](https://github.com/duda-co/duda-plugin/commit/ffd23627c53e1e2cc3d4a3c440691197849310b9))
+* drop plugin.json fields the directory does not read ([b776d89](https://github.com/duda-co/duda-plugin/commit/b776d8916c7e5cbd6538ea0f1409657e2f475ab2))
+* drop the old duda_site name from ai-visibility ([1d6839b](https://github.com/duda-co/duda-plugin/commit/1d6839bdba1451e1055177d67eb37357df3fd3f9))
+* read the renamed no-site field in ai-visibility ([a30e255](https://github.com/duda-co/duda-plugin/commit/a30e2552d0d80a9826948393b4abc151716c3016))
+* read the renamed no-site field in ai-visibility ([92154a5](https://github.com/duda-co/duda-plugin/commit/92154a5a442677e4019c1c4763293b10186bdde6))
+
 ## [0.5.1](https://github.com/duda-co/duda-plugin/compare/duda-v0.5.0...duda-v0.5.1) (2026-12-08)
 
 
