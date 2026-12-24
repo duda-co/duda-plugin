@@ -19,7 +19,7 @@ Call `list_templates` with `limit: 1`. It's only a check, so don't show the resu
 
 If it fails with a sign-in or connection error, or there are no Duda tools, help them connect, then make the same call again:
 
-- **Duda is already added, but not signed in:** they only need to sign in, so don't add it twice. In Claude Code, run `/mcp`, pick Duda and sign in. In other apps, open Duda in the app's plugin or connector settings and select Connect.
+- **Duda is already added, but not signed in:** they only need to sign in, so don't add it twice. In Claude Code, run `/mcp`, pick Duda and sign in. In other apps, open Duda in the app's plugin or connector settings and select Connect. In the same message, say this sign-in is for my.duda.co accounts. For a my.eu.duda.co account, the EU server has to be added first, unless it already is (see **Which server**).
 - **Duda isn't added:** follow steps 1 to 4 of https://developer.duda.co/docs/prompts-connect, or share the link if you can't open it. In ChatGPT, open Plugins, search for Duda (by Duda, Inc.) and select Connect.
 - **Which server:** give the steps for `https://mcp.duda.co/mcp` right away, without asking first. In the same message, say these steps are for accounts that sign in at my.duda.co, and to tell you if theirs is my.eu.duda.co. Those accounts need `https://mcp.eu.duda.co/mcp`, added by hand with the guide's steps, because the Duda plugin connects only to the US server.
 
