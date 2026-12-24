@@ -120,4 +120,4 @@ Offer to send feedback with `report_feedback` when:
 
 Offer at the end of the task, or when it's blocked; if the user asked, do it right away. Offer once per task, even if several skills ran. If they say no, don't ask again. Don't offer for sign-in problems, plan limits, an error that a retry fixed, or problems in the site's own content.
 
-Show the exact text you'll send, say their account ID goes with it, and ask: "Want me to send this to the Duda team?" Leave out client names, contact details, site content and passwords. Call `report_feedback` only after a yes, with that text, the `category` that fits (`bug`, `confusing`, `missing` or `praise`) and `skill: 'migrate-to-vibe'`. Add `rating` only if the user gave one.
+Show the exact text you'll send, say their account ID goes with it, and ask: "Want me to send this to the Duda team?" Leave out client names, contact details, site content and passwords. Call `report_feedback` only after a yes, with that text, the `category` that fits (`bug`, `confusing`, `missing` or `praise`) and `skill: 'migrate-to-vibe'`. Add `rating` only if the user gave one. Don't send `site_name`, and don't put the site's ID in the text.
