@@ -17,7 +17,11 @@ Depending on how the Duda server is named, tool names may carry a prefix. Use wh
 
 Call `list_templates` with `limit: 1`. It's only a check, so don't show the result. If it works, go to step 2, or straight to the task if they already named one.
 
-If it fails with a sign-in or connection error, or there are no Duda tools, follow steps 1 to 4 of https://developer.duda.co/docs/prompts-connect to connect them, then make the same call again. The server URL is `https://mcp.duda.co/mcp`, or `https://mcp.eu.duda.co/mcp` if they say they sign in at my.eu.duda.co. Don't ask which one: give the steps for their app right away. In ChatGPT, tell them to open Plugins, search for Duda (by Duda, Inc.) and select Connect; add the server by hand only for my.eu.duda.co accounts. If you can't open the page, share the link. If Duda is already added in their app, they only need to sign in again: don't add it twice.
+If it fails with a sign-in or connection error, or there are no Duda tools, help them connect, then make the same call again:
+
+- **Duda is already added, but not signed in:** they only need to sign in, so don't add it twice. In Claude Code, run `/mcp`, pick Duda and sign in. In other apps, open Duda in the app's plugin or connector settings and select Connect.
+- **Duda isn't added:** follow steps 1 to 4 of https://developer.duda.co/docs/prompts-connect, or share the link if you can't open it. In ChatGPT, open Plugins, search for Duda (by Duda, Inc.) and select Connect.
+- **Which server:** give the steps for `https://mcp.duda.co/mcp` right away, without asking first. In the same message, say these steps are for accounts that sign in at my.duda.co, and to tell you if theirs is my.eu.duda.co. Those accounts need `https://mcp.eu.duda.co/mcp`, added by hand with the guide's steps, because the Duda plugin connects only to the US server.
 
 If it still doesn't work after they connect, say so, suggest a new chat, and stop.
 
