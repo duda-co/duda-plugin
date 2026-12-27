@@ -2,6 +2,16 @@
 
 Create Duda Editor websites and Vibe projects (sites and apps), manage blogs, ecommerce, bookings and collections, run marketing automation and AI search visibility (AEO), and handle client accounts and site access. Connects Claude to the Duda Partner API via the [Duda MCP server](https://developer.duda.co/docs/dudas-mcp).
 
+## Get started
+
+Add the plugin, connect your Duda account, then try:
+
+- "Build a Duda Vibe website for my bakery in Austin"
+- "Write a blog post about our new Sunday hours"
+- "Check my site before it goes live"
+
+New to Duda? Say "Get started with Duda".
+
 ## Install
 
 - `/plugin marketplace add duda-co/duda-plugin`
