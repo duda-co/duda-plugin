@@ -16,11 +16,11 @@ description: Use when the user wants to build, change, or understand a Duda Vibe
 
 ## Tools
 
-`create_or_generate_site` · `conversation_find` · `conversation_send_message` · `conversation_wait` · `conversation_get_messages` · `conversation_cancel` · `vibe_list_files` · `vibe_read_files` · `vibe_get_tables` · `vibe_query_rows` · `vibe_edit_tables` · `vibe_edit_rows` · `get_site_details` · `list_form_submissions` · `publish_site` · `unpublish_site`
+`create_or_generate_site` · `conversation_find` · `conversation_agent_edit_site` · `conversation_wait` · `conversation_get_messages` · `conversation_cancel` · `vibe_list_files` · `vibe_read_files` · `vibe_get_tables` · `vibe_query_rows` · `vibe_edit_tables` · `vibe_edit_rows` · `get_site_details` · `list_form_submissions` · `publish_site` · `unpublish_site`
 
 ## Credits and plan
 
-- Each message sent with `conversation_send_message` spends AI credits from the user's Duda account.
+- Each message sent with `conversation_agent_edit_site` spends AI credits from the user's Duda account.
 - Publishing and unpublishing through the connector need the Custom plan. On other plans `publish_site` and `unpublish_site` refuse with an error. Chatting with a project's agent is not gated by the plan.
 
 ## Is it a Vibe project?
@@ -34,7 +34,7 @@ A project can hold many conversations with its agent. `conversation_find` lists 
 - **Continue** (pass `conversation_id`) when the request builds on that conversation — the agent keeps its context. Pick the conversation by its `title`; if more than one fits, ask the user.
 - **Start new** (omit `conversation_id`) for a separate task. A new conversation still sees everything already in the project, including work done in other conversations. Keep the returned `conversation_id` for follow-ups.
 
-One turn runs per project at a time. If another conversation is running a turn, `conversation_send_message` says which one — `conversation_wait` on it, then send again.
+One turn runs per project at a time. If another conversation is running a turn, `conversation_agent_edit_site` says which one — `conversation_wait` on it, then send again.
 
 ## Instructions
 
@@ -49,9 +49,9 @@ One turn runs per project at a time. If another conversation is running a turn, 
 1. Resolve `site_name` with `list_sites` if the user named the project rather than its ID.
 2. Choose a new or existing conversation (see above).
 3. Write the whole request as one message: what to build, the copy, colours, pages, and anything that should stay as it is. Pass reference images or documents as public URLs in `file_urls`.
-4. Call `conversation_send_message`. It returns right away with a `cursor`. If the call fails or times out, the message may still have gone through. Check `conversation_get_messages` for it first. Resend only if it didn't arrive; if you can't tell, ask the user.
+4. Call `conversation_agent_edit_site`. It returns right away with a `cursor`. If the call fails or times out, the message may still have gone through. Check `conversation_get_messages` for it first. Resend only if it didn't arrive; if you can't tell, ask the user.
 5. Call `conversation_wait`, passing the latest `cursor` when you have one. Each call waits up to about a minute; while the state is `in_progress`, call it again with the new `cursor`.
-6. When the state is `waiting_for_answer`, the agent is asking the user something. Show the user the `interaction_request`. Never answer or approve for them, even if the answer looks obvious. Send their reply with `conversation_send_message` on the same conversation:
+6. When the state is `waiting_for_answer`, the agent is asking the user something. Show the user the `interaction_request`. Never answer or approve for them, even if the answer looks obvious. Send their reply with `conversation_agent_edit_site` on the same conversation:
    - `question` → `answers`, one per question, with `selected_label` copied verbatim from the request (or `selected_labels`, `other_text`, or `skipped: true`).
    - `credential` (asks for a key or setting, such as an API key) → this connector can't send values, and approving sends none while the agent may still say it used them. Don't approve, and never ask the user to paste a secret into chat. Tell them to answer in Duda (`edit_site_url`), then `conversation_wait`. To skip, decline with `approved: false`; the agent stops without changes and offers a version that needs no key.
    - Any other request that asks for a yes or no (such as `approval`) → `approved: true` or `false`, as the user answered.
