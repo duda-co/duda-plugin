@@ -9,7 +9,7 @@ If all of the project's content is behind a login (an internal app or tool), tel
 
 ## Tools
 
-`list_sites` · `get_site_details` · `vibe_list_files` · `vibe_read_files` · `list_form_submissions` · `publish_site` · `unpublish_site` · `conversation_send_message` · `conversation_wait`
+`list_sites` · `get_site_details` · `vibe_list_files` · `vibe_read_files` · `list_form_submissions` · `publish_site` · `unpublish_site` · `conversation_agent_edit_site` · `conversation_wait`
 
 Depending on how the Duda server is named, tool names may carry a prefix. Use whichever Duda tools are connected.
 
