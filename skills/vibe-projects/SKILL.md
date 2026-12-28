@@ -16,7 +16,7 @@ description: Use when the user wants to build, change, or understand a Duda Vibe
 
 ## Tools
 
-`create_or_generate_site` · `conversation_find` · `conversation_send_message` · `conversation_wait` · `conversation_get_messages` · `conversation_cancel` · `vibe_list_files` · `vibe_read_files` · `vibe_get_tables` · `vibe_query_rows` · `vibe_edit_tables` · `vibe_edit_rows` · `get_site_details` · `list_form_submissions` · `publish_site` · `unpublish_site`
+`create_or_generate_site` · `conversation_find` · `conversation_send_message` · `conversation_wait` · `conversation_get_messages` · `conversation_cancel` · `vibe_list_files` · `vibe_read_files` · `vibe_get_tables` · `vibe_query_rows` · `vibe_edit_tables` · `vibe_edit_rows` · `get_site_details` · `list_form_submissions` · `publish_site` · `unpublish_site` · `report_feedback`
 
 ## Credits and plan
 
@@ -88,3 +88,16 @@ Confirm with the user, naming the project and what goes live, then call `publish
 A successful call isn't proof the site is live. Call `get_site_details` for `publish_status` and open the live address before telling the user it is. If the publish fails, report the error and stop; don't retry on your own.
 
 If the call refuses because of the plan, tell the user publishing through the connector needs the Custom plan and they can publish from Duda (`edit_site_url`). They can keep building and share `preview_site_url`.
+
+## Feedback to Duda
+
+Offer to send feedback with `report_feedback` when:
+
+- A Duda tool kept failing and blocked the task.
+- The user needs something Duda doesn't support.
+- The user found the result confusing, or is still unhappy with it after a fix.
+- The user asks to send feedback, good or bad.
+
+Offer at the end of the task, or when it's blocked; if the user asked, do it right away. Offer once per task, even if several skills ran. If they say no, don't ask again. Don't offer for sign-in problems, plan limits, an error that a retry fixed, or problems in the site's own content.
+
+Show the exact text you'll send, say their account ID goes with it, and ask: "Want me to send this to the Duda team?" Leave out client names, contact details, site content and passwords. Call `report_feedback` only after a yes, with that text, the `category` that fits (`bug`, `confusing`, `missing` or `praise`) and `skill: 'vibe-projects'`. Add `rating` only if the user gave one. Don't send `site_name`, and don't put the site's ID in the text.

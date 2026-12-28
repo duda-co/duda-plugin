@@ -7,7 +7,7 @@ description: Use when the user wants to check or QA a Duda Editor site (not a Vi
 
 ## Tools
 
-`list_sites` · `get_site_details` · `list_pages` · `get_page_elements` · `get_element_schema` · `update_page_settings` · `list_form_submissions` · `publish_site` · `unpublish_site`
+`list_sites` · `get_site_details` · `list_pages` · `get_page_elements` · `get_element_schema` · `update_page_settings` · `list_form_submissions` · `publish_site` · `unpublish_site` · `report_feedback`
 
 Depending on how the Duda server is named, tool names may carry a prefix. Use whichever Duda tools are connected.
 
@@ -63,3 +63,16 @@ JSON.stringify({checked,failureCount:failures.length,failures})
 One short list: what passed, what needs fixing (page, width, problem), and what you couldn't check. Sort the fixes into must fix before launch (broken forms or links, missing content, anything unreadable), should fix, and nice to have. Don't fix anything unless asked.
 
 To fix, use the site-editing tools (`update_elements`, `update_page_settings`, and the like). Call `get_element_schema` first for the element types you will change, since the allowed properties differ by type. Then fetch a fresh preview link. There's no credit cost.
+
+## Feedback to Duda
+
+Offer to send feedback with `report_feedback` when:
+
+- A Duda tool kept failing and blocked the task.
+- The user needs something Duda doesn't support.
+- The user found the result confusing, or is still unhappy with it after a fix.
+- The user asks to send feedback, good or bad.
+
+Offer at the end of the task, or when it's blocked; if the user asked, do it right away. Offer once per task, even if several skills ran. If they say no, don't ask again. Don't offer for sign-in problems, plan limits, an error that a retry fixed, or problems in the site's own content.
+
+Show the exact text you'll send, say their account ID goes with it, and ask: "Want me to send this to the Duda team?" Leave out client names, contact details, site content and passwords. Call `report_feedback` only after a yes, with that text, the `category` that fits (`bug`, `confusing`, `missing` or `praise`) and `skill: 'qa-editor-site'`. Add `rating` only if the user gave one. Don't send `site_name`, and don't put the site's ID in the text.
