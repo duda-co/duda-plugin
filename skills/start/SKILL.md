@@ -23,6 +23,8 @@ If it fails with a sign-in or connection error, or there are no Duda tools, help
 - **Duda isn't added:** follow steps 1 to 4 of https://developer.duda.co/docs/prompts-connect, or share the link if you can't open it. In ChatGPT, open Plugins, search for Duda (by Duda, Inc.) and select Connect.
 - **Which server:** give the steps for `https://mcp.duda.co/mcp` right away, without asking first. In the same message, say these steps are for accounts that sign in at my.duda.co, and to tell you if theirs is my.eu.duda.co. Those accounts need `https://mcp.eu.duda.co/mcp`, added by hand with the guide's steps, because the Duda plugin connects only to the US server.
 
+The user signs in themselves. Never ask them for passwords, tokens or callback URLs.
+
 If it still doesn't work after they connect, say so, suggest a new chat, and stop.
 
 **If the connection failed in the middle of another task,** go straight back to that task once it works. Before repeating a call that creates, changes or sends something, check whether it already went through.
