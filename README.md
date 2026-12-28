@@ -2,6 +2,16 @@
 
 Create Duda Editor websites and Vibe projects (sites and apps), manage blogs, ecommerce, bookings and collections, run marketing automation and AI search visibility (AEO), and handle client accounts and site access. Connects Claude to the Duda Partner API via the [Duda MCP server](https://developer.duda.co/docs/dudas-mcp).
 
+## Get started
+
+Add the plugin, connect your Duda account, then try:
+
+- "Build a Duda Vibe website for my bakery in Austin"
+- "Write a blog post about our new Sunday hours"
+- "Check my site before it goes live"
+
+New to Duda? Say "Get started with Duda".
+
 ## Install
 
 - `/plugin marketplace add duda-co/duda-plugin`
@@ -16,7 +26,7 @@ Or, once listed in the community directory:
 ### Skills
 Loaded automatically when relevant to the conversation.
 
-- **`setup`** — connects the Duda connector if it isn't already authorized, and helps locate account/site identifiers.
+- **`start`** — a guided start: connect Duda, pick what you want to do, choose between the Duda Editor and Duda Vibe, do a first task, and get a suggested next step after it. Say "get started with Duda" in any AI app, or run `/duda:start` in Claude Code.
 - **`manage-collections`** — view, create, and update dynamic content collections (Team Members, Menu Items, Service Listings, etc.).
 - **`bulk-collections-import`** — load a spreadsheet, CSV, or list of repeated entries into a collection without duplicating rows on a re-run.
 - **`content-library`** — update shared/global site content (business info, hours, contact details) from client notes.
