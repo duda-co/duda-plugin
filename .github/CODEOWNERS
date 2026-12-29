@@ -6,16 +6,16 @@
 # unowned so release PRs can merge without blocking on a review.
 
 # Everything customers actually load: skills, commands, and the MCP server config
-/skills/                            @duda-co/ai-infra @duda-co/vibe
-/commands/                          @duda-co/ai-infra @duda-co/vibe
-/.mcp.json                          @duda-co/ai-infra @duda-co/vibe
+/skills/                            @duda-co/ai-infra @duda-co/vibe @avigayil-lewin-duda
+/commands/                          @duda-co/ai-infra @duda-co/vibe @avigayil-lewin-duda
+/.mcp.json                          @duda-co/ai-infra @duda-co/vibe @avigayil-lewin-duda
 
 # Marketplace listing + public-facing docs and assets
-/.claude-plugin/marketplace.json    @duda-co/ai-infra @duda-co/vibe
-/README.md                          @duda-co/ai-infra @duda-co/vibe
-/LICENSE                            @duda-co/ai-infra @duda-co/vibe
-/assets/                            @duda-co/ai-infra @duda-co/vibe
+/.claude-plugin/marketplace.json    @duda-co/ai-infra @duda-co/vibe @avigayil-lewin-duda
+/README.md                          @duda-co/ai-infra @duda-co/vibe @avigayil-lewin-duda
+/LICENSE                            @duda-co/ai-infra @duda-co/vibe @avigayil-lewin-duda
+/assets/                            @duda-co/ai-infra @duda-co/vibe @avigayil-lewin-duda
 
 # CI, release automation config, and this file itself
-/.github/                           @duda-co/ai-infra @duda-co/vibe
-/release-please-config.json         @duda-co/ai-infra @duda-co/vibe
+/.github/                           @duda-co/ai-infra @duda-co/vibe @avigayil-lewin-duda
+/release-please-config.json         @duda-co/ai-infra @duda-co/vibe @avigayil-lewin-duda
