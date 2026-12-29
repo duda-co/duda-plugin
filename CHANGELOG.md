@@ -1,5 +1,40 @@
 # Changelog
 
+## [0.6.0](https://github.com/duda-co/duda-plugin/compare/duda-v0.5.1...duda-v0.6.0) (2026-12-29)
+
+
+### Features
+
+* add start skill and merge setup into it ([f07163f](https://github.com/duda-co/duda-plugin/commit/f07163f726a36478fba31ac0e26a2f827da311a9))
+* add start skill and merge setup into it ([15887cd](https://github.com/duda-co/duda-plugin/commit/15887cdee7f89ffd366b5ec43bccfae54ce60ec5))
+* offer to send feedback to Duda from four skills ([d71fad3](https://github.com/duda-co/duda-plugin/commit/d71fad3b325c739e5fabe82b1fb4257046487ab4))
+* offer to send feedback to Duda from four skills ([025b349](https://github.com/duda-co/duda-plugin/commit/025b349824db89e8fa86ea4a97b25c38bd6a5f54))
+
+
+### Bug fixes
+
+* add the EU server note to the start sign-in step ([924e1cc](https://github.com/duda-co/duda-plugin/commit/924e1cc72b975aa1ff16eadc50fa21e1c371efb3))
+* drop plugin.json fields the directory does not read ([ffd2362](https://github.com/duda-co/duda-plugin/commit/ffd23627c53e1e2cc3d4a3c440691197849310b9))
+* drop plugin.json fields the directory does not read ([b776d89](https://github.com/duda-co/duda-plugin/commit/b776d8916c7e5cbd6538ea0f1409657e2f475ab2))
+* drop the old duda_site name from ai-visibility ([1d6839b](https://github.com/duda-co/duda-plugin/commit/1d6839bdba1451e1055177d67eb37357df3fd3f9))
+* keep the site's name and ID out of feedback ([fcedb4c](https://github.com/duda-co/duda-plugin/commit/fcedb4c3ad120d0493a703458264340fb3bbdcd4))
+* name the right server and /mcp sign-in in start ([576bd22](https://github.com/duda-co/duda-plugin/commit/576bd225241197a015c5cffa782ebfa33fd865be))
+* read the renamed no-site field in ai-visibility ([a30e255](https://github.com/duda-co/duda-plugin/commit/a30e2552d0d80a9826948393b4abc151716c3016))
+* read the renamed no-site field in ai-visibility ([92154a5](https://github.com/duda-co/duda-plugin/commit/92154a5a442677e4019c1c4763293b10186bdde6))
+* remove steps that add servers the plugin does not declare ([#41](https://github.com/duda-co/duda-plugin/issues/41)) ([971850e](https://github.com/duda-co/duda-plugin/commit/971850e1a58ce020e3ad88d78b135e9377feade6))
+* restore the rule against asking for tokens in start ([8625613](https://github.com/duda-co/duda-plugin/commit/8625613a482d0401bf2f07c7b55388a68b38d3ad))
+
+
+### Documentation
+
+* add Get started examples to the README ([9c1f8d4](https://github.com/duda-co/duda-plugin/commit/9c1f8d43e47affa66c6c8224e8054c16cd6e5bf2))
+
+
+### Build & tooling
+
+* add avigayil-lewin-duda as code owner ([1432c35](https://github.com/duda-co/duda-plugin/commit/1432c35c7f3fe924adb56d0d474a1759056d4ade))
+* add avigayil-lewin-duda as code owner ([68a4304](https://github.com/duda-co/duda-plugin/commit/68a43047a74470ed0ee0f03e2987470c87bcbd8d))
+
 ## [0.5.1](https://github.com/duda-co/duda-plugin/compare/duda-v0.5.0...duda-v0.5.1) (2026-12-08)
 
 
